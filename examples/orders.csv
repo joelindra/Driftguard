@@ -1,0 +1,5 @@
+transaction_id,merchant,currency,schema_version,gross
+SYN-001,Orbit Goods,USD,A,750.00
+SYN-002,Pine Books,USD,B,540
+SYN-003,Orbit Goods,USD,B,-20
+SYN-002,Pine Books,USD,B,540

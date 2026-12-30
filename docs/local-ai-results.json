@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-30T04:42:57.301Z",
+  "feed": "example-bc40d26c",
+  "id": "RUN-19e7aad478374868",
+  "synthetic": true,
+  "mode": "llama",
+  "usage": {
+    "calls": 8,
+    "input_tokens": 3009,
+    "output_tokens": 65,
+    "elapsed_ms": 4778,
+    "estimated_cost_usd": 0,
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M"
+  },
+  "decisions": [
+    [
+      "investigator",
+      "mapping_change · The documented schema or unit differs from the current transformation."
+    ],
+    [
+      "repair",
+      "all_major · Use the documented field but assume dollars everywhere."
+    ],
+    [
+      "challenger",
+      "refunds · Refunds, negative half ties and reversal pairs."
+    ],
+    [
+      "repair",
+      "all_minor · Use the documented field but assume integer cents everywhere."
+    ],
+    [
+      "challenger",
+      "refunds · Refunds, negative half ties and reversal pairs."
+    ],
+    [
+      "repair",
+      "per_version · Use each documented field and unit separately."
+    ],
+    [
+      "challenger",
+      "refunds · Refunds, negative half ties and reversal pairs."
+    ],
+    [
+      "planner",
+      "revenue_first · Rebuild revenue first subject to all approval rules."
+    ]
+  ],
+  "candidates": [
+    {
+      "passed": false,
+      "probes": 32
+    },
+    {
+      "passed": false,
+      "probes": 32
+    },
+    {
+      "passed": true,
+      "probes": 32
+    }
+  ],
+  "summary": {
+    "transactions": 3,
+    "revenue_cents": 75520,
+    "commission_cents": 5664,
+    "merchants": {
+      "Orbit Goods": 74980,
+      "Pine Books": 540
+    }
+  },
+  "replay": {
+    "deliveries": 8,
+    "unique": 3,
+    "new_rows": 0
+  },
+  "reuse": {
+    "calls": 0,
+    "postcheck": {
+      "merchants": 2,
+      "reconciled": true,
+      "transactions": 6
+    }
+  },
+  "rollbackRestored": "RUN-19e7aad478374868",
+  "errors": []
+}

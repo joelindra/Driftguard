@@ -1,0 +1,84 @@
+# Local configuration and credentials. Keep the documented template in Git.
+.env
+.env.*
+!.env.example
+.envrc
+/.secrets/
+/secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# DRIFTGUARD runtime data, including the vendor inbox and downloaded models.
+# Synthetic examples/ and the published reports in docs/ belong in Git.
+/data/
+/backups/
+*.bak
+*.gguf
+*.gguf.part
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Evidence downloads can contain raw transactions and settlement records.
+/artifacts/
+evidence.zip
+driftguard-*-evidence.zip
+RUN-*.zip
+INC-*.zip
+
+# Generated video exports. Keep the PNG covers used by the project page.
+/Devpost/*.mp4
+/Devpost/*.mov
+/Devpost/*.webm
+
+# Python environments, bytecode and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node, Vite and TypeScript. Keep package-lock.json for npm ci.
+node_modules/
+/dist/
+.vite/
+*.tsbuildinfo
+*.timestamp-*.mjs
+
+# Playwright and test outputs
+/playwright-report/
+/test-results/
+/blob-report/
+/coverage/
+
+# Process files, editor settings and OS metadata
+*.log
+*.pid
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db
+Desktop.ini

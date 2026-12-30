@@ -1,0 +1,4 @@
+transaction_id,merchant,currency,amount_cents,commission_cents
+SYN-001,Orbit Goods,USD,75000,5625
+SYN-002,Pine Books,USD,540,41
+SYN-003,Orbit Goods,USD,-20,-2

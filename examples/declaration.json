@@ -1,0 +1,10 @@
+{
+  "reference": "Synthetic CSV example 01",
+  "statement": "The gross field for A is in dollars. For B the same field is in integer cents.",
+  "effective_from": "2020-01-01T00:00:00Z",
+  "effective_until": "2099-01-01T00:00:00Z",
+  "rules": [
+    {"version": "A", "field": "gross", "unit": "major"},
+    {"version": "B", "field": "gross", "unit": "minor"}
+  ]
+}

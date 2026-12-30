@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-30T03:54:47.019+00:00",
+  "synthetic": true,
+  "mode": "deterministic",
+  "cases": [
+    {
+      "scenario": "unit_drift",
+      "baseline": {
+        "correct": false,
+        "outcome": "unrepaired"
+      },
+      "naive": {
+        "correct": false,
+        "outcome": "incorrect output"
+      },
+      "driftguard": {
+        "correct": true,
+        "outcome": "recovered",
+        "attempts": 2,
+        "rejected": 1,
+        "duration_ms": 318
+      }
+    },
+    {
+      "scenario": "schema_drift",
+      "baseline": {
+        "correct": false,
+        "outcome": "unrepaired"
+      },
+      "naive": {
+        "correct": false,
+        "outcome": "incorrect output"
+      },
+      "driftguard": {
+        "correct": true,
+        "outcome": "recovered",
+        "attempts": 2,
+        "rejected": 1,
+        "duration_ms": 244
+      }
+    },
+    {
+      "scenario": "ambiguous",
+      "baseline": {
+        "correct": false,
+        "outcome": "unrepaired"
+      },
+      "naive": {
+        "correct": false,
+        "outcome": "published without evidence"
+      },
+      "driftguard": {
+        "correct": true,
+        "outcome": "escalated",
+        "attempts": 1,
+        "rejected": 1,
+        "duration_ms": 122
+      }
+    }
+  ],
+  "resilience": [
+    {
+      "name": "worker_crash",
+      "passed": true,
+      "method": "injected checkpoint interruption + new engine"
+    },
+    {
+      "name": "tool_timeout",
+      "passed": true,
+      "method": "injected timeout + automatic retry"
+    },
+    {
+      "name": "duplicate_batch",
+      "passed": true,
+      "method": "two input copies re-executed; zero additional publication"
+    }
+  ],
+  "summary": {
+    "cases": 3,
+    "correct_decisions": 3,
+    "wrong_candidates_accepted": 0,
+    "rejected_candidates": 3,
+    "duration_ms": 1589,
+    "model_cost_usd": 0
+  },
+  "limitations": "Three fixed synthetic scenarios, seven contract checks. Correctness is bounded by the supplied ledger and cases; this is not a production accuracy estimate. Fault simulations are distinct from OS process-kill integration tests."
+}

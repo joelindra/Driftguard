@@ -1,0 +1,57 @@
+x-agent-env: &agent-env
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-}
+  OPENAI_INPUT_USD_PER_MILLION: ${OPENAI_INPUT_USD_PER_MILLION:-}
+  OPENAI_OUTPUT_USD_PER_MILLION: ${OPENAI_OUTPUT_USD_PER_MILLION:-}
+  DRIFTGUARD_FRESH_HOURS: ${DRIFTGUARD_FRESH_HOURS:-24}
+  DRIFTGUARD_INBOX: /data/inbox
+  DRIFTGUARD_LLAMA_URL: ${DRIFTGUARD_LLAMA_URL:-}
+x-service: &service
+  image: driftguard:local
+  volumes:
+    - driftguard-data:/data
+  restart: unless-stopped
+  stop_grace_period: 50s
+services:
+  inference:
+    profiles: ["ai"]
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:f4f011fbe563d864a1cac994d9f12962c58ce6b2cc62eaf75da758a85e2fb6b2
+    ports:
+      - "127.0.0.1:8096:8080"
+    volumes:
+      - ./data/models/qwen.gguf:/model/model.gguf:ro
+    command: ["-m","/model/model.gguf","--alias","Qwen2.5-0.5B-Instruct-Q4_K_M","--host","0.0.0.0","--port","8080","-t","4","-c","8192","-np","1"]
+    restart: unless-stopped
+  driftguard:
+    <<: *service
+    build: .
+    ports:
+      - "127.0.0.1:${DRIFTGUARD_HTTP_PORT:-8010}:8000"
+    environment:
+      <<: *agent-env
+      DRIFTGUARD_WORKER: external
+      DRIFTGUARD_ENV: ${DRIFTGUARD_ENV:-development}
+      DRIFTGUARD_API_TOKEN: ${DRIFTGUARD_API_TOKEN:-}
+      DRIFTGUARD_ACCOUNTS: ${DRIFTGUARD_ACCOUNTS:-}
+    healthcheck:
+      interval: 5s
+      timeout: 4s
+      retries: 5
+  worker:
+    <<: *service
+    volumes:
+      - driftguard-data:/data
+      - ./data/inbox:/data/inbox:ro
+    pull_policy: never
+    environment: *agent-env
+    depends_on:
+      driftguard:
+        condition: service_healthy
+    command: ["python", "-m", "backend.worker"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; db=sqlite3.connect('file:/data/driftguard.sqlite3?mode=ro',uri=True); assert db.execute(\"SELECT 1 FROM service_status WHERE key='worker' AND unixepoch('now')-unixepoch(value)<90\").fetchone()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+volumes:
+  driftguard-data:

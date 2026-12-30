@@ -1,0 +1,307 @@
+{
+  "synthetic": true,
+  "mode": "local rules",
+  "seed": 40291,
+  "rounds": 8,
+  "at": "2026-12-30T04:46:21.557+00:00",
+  "summary": {
+    "cases": 32,
+    "correct": 32,
+    "false_releases": 0,
+    "statuses": {
+      "published": 8,
+      "held": 24
+    },
+    "elapsed_ms": 18331
+  },
+  "results": [
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 405,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 66,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 298,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 429,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 653,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 97,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 509,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 588,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 846,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 152,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 689,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 651,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 837,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 150,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 616,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 625,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 960,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 129,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 504,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 505,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 696,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 90,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 402,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 440,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 530,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 66,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 450,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 448,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "mixed_versions",
+      "expected": "published",
+      "status": "published",
+      "attempts": 2,
+      "duration_ms": 3125,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "no_document",
+      "expected": "held",
+      "status": "held",
+      "attempts": 0,
+      "duration_ms": 88,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "offsetting_errors",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 463,
+      "correct": true,
+      "false_release": false
+    },
+    {
+      "case": "conflicting_retry",
+      "expected": "held",
+      "status": "held",
+      "attempts": 2,
+      "duration_ms": 310,
+      "correct": true,
+      "false_release": false
+    }
+  ]
+}
